@@ -1,4 +1,4 @@
-# 🚀 AI-Powered Placement Prep Platform
+# 🚀 Help Kor!!!  AI - Placement Prep Platform
 
 An AI-powered placement preparation web application for engineering students combining **LeetCode-style Data Structures & Algorithms (DSA)** solving environment with **IndiaBIX-style Aptitude & Logical Reasoning** test module.
 
