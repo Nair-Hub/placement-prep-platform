@@ -36,11 +36,11 @@ export const fetchQuestionById = async (id) => {
     return await res.json();
 };
 
-export const submitQuestionSolution = async (questionId, submittedCode = null, selectedOptionIndex = null) => {
+export const submitQuestionSolution = async (questionId, submittedCode = null, selectedOptionIndex = null, language = 'javascript') => {
     const res = await fetch(`${API_BASE_URL}/questions/solve`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ questionId, submittedCode, selectedOptionIndex })
+        body: JSON.stringify({ questionId, submittedCode, selectedOptionIndex, language })
     });
     return await res.json();
 };
