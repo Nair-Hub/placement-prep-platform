@@ -24,7 +24,7 @@ export default function Navbar({ activeTab, setActiveTab, user, todayGoal, onOpe
           </div>
           <div>
             <h1 style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.5px', color: '#fff' }}>
-              PrepMatrix <span style={{ color: 'var(--primary-orange)' }}>AI</span>
+              CampusEdge <span style={{ color: 'var(--primary-orange)' }}>AI</span>
             </h1>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               Dual Placement Prep • LeetCode + IndiaBIX
