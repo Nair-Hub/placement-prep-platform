@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { submitQuestionSolution } from '../services/api';
 
-export default function AptitudeQuiz({ question, onSolutionSubmitted }) {
+export default function AptitudeQuiz({ question, onSolutionSubmitted, onNext }) {
   const [selectedOption, setSelectedOption] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
@@ -11,6 +11,7 @@ export default function AptitudeQuiz({ question, onSolutionSubmitted }) {
       <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
         <i className="fa-solid fa-calculator" style={{ fontSize: '3rem', marginBottom: '16px', color: 'var(--aptitude-color)' }}></i>
         <h2>Select an Aptitude or Reasoning Question to Practice</h2>
+        <button onClick={onNext} className="btn-primary" style={{ marginTop: '20px' }}>Load Random Question</button>
       </div>
     );
   }
@@ -41,7 +42,12 @@ export default function AptitudeQuiz({ question, onSolutionSubmitted }) {
           <span className={`tag-badge badge-${question.category.toLowerCase()}`}>{question.category}</span>
           <span style={{ fontWeight: '600', color: 'var(--text-muted)', fontSize: '0.88rem' }}>• {question.sub_topic}</span>
         </div>
-        <span className={`tag-badge badge-${question.difficulty.toLowerCase()}`}>{question.difficulty}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span className={`tag-badge badge-${question.difficulty.toLowerCase()}`}>{question.difficulty}</span>
+          <button onClick={() => { setSelectedOption(null); setResult(null); onNext && onNext(); }} className="btn-secondary" style={{ padding: '4px 10px', fontSize: '0.8rem' }}>
+             Skip 
+          </button>
+        </div>
       </div>
 
       {/* Question Title & Problem Statement */}
@@ -158,8 +164,18 @@ export default function AptitudeQuiz({ question, onSolutionSubmitted }) {
             <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: 'var(--accent-gold)', marginBottom: '8px' }}>
               💡 Step-by-Step Solution Breakdown (IndiaBIX Standard):
             </h4>
-            <div style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
+            <div style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.6', whiteSpace: 'pre-wrap', marginBottom: '20px' }}>
               {question.solution_explanation}
+            </div>
+            
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={() => { setSelectedOption(null); setResult(null); onNext && onNext(); }} 
+                className="btn-primary" 
+                style={{ padding: '10px 20px', fontSize: '0.95rem' }}
+              >
+                Next Question <i className="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </div>
         </div>

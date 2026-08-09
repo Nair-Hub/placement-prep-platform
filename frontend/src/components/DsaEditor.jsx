@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { submitQuestionSolution } from '../services/api';
 
-export default function DsaEditor({ question, onSolutionSubmitted }) {
+export default function DsaEditor({ question, onSolutionSubmitted, onNext }) {
   const [language, setLanguage] = useState('javascript');
   const [code, setCode] = useState('');
   const [executing, setExecuting] = useState(false);
@@ -10,9 +10,11 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
 
   useEffect(() => {
     if (question) {
-      if (language === 'javascript') setCode(question.starter_code_js || '');
-      else if (language === 'java') setCode(question.starter_code_java || '');
-      else setCode(question.starter_code_cpp || '');
+      if (language === 'python') setCode(question.starter_code_py || 'def solution():\n    pass');
+      else if (language === 'javascript') setCode(question.starter_code_js || 'function solution() {\n}');
+      else if (language === 'java') setCode(question.starter_code_java || 'class Solution {\n}');
+      else if (language === 'cpp') setCode(question.starter_code_cpp || 'vector<int> solution() {\n}');
+      else setCode(question.starter_code_c || 'int* solution() {\n}');
       setResult(null);
     }
   }, [question, language]);
@@ -22,6 +24,7 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
       <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
         <i className="fa-solid fa-code" style={{ fontSize: '3rem', marginBottom: '16px', color: 'var(--dsa-color)' }}></i>
         <h2>Select a DSA Problem to Start Coding</h2>
+        <button onClick={onNext} className="btn-primary" style={{ marginTop: '20px' }}>Load Random Question</button>
       </div>
     );
   }
@@ -29,7 +32,7 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
   const handleRunCode = async () => {
     setExecuting(true);
     try {
-      const res = await submitQuestionSolution(question.id, code, null);
+      const res = await submitQuestionSolution(question.id, code, null, language);
       if (res.success) {
         setResult(res.data);
         if (onSolutionSubmitted) onSolutionSubmitted(res.data);
@@ -58,7 +61,12 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
             </div>
             <h2 style={{ fontSize: '1.4rem', fontWeight: '800', color: '#fff' }}>{question.title}</h2>
           </div>
-          <span style={{ fontSize: '0.85rem', color: 'var(--accent-gold)' }}>🏢 {question.company_tags}</span>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
+            <span style={{ fontSize: '0.85rem', color: 'var(--accent-gold)' }}>🏢 {question.company_tags}</span>
+            <button onClick={() => { setResult(null); onNext && onNext(); }} className="btn-secondary" style={{ padding: '4px 10px', fontSize: '0.8rem' }}>
+               Skip 
+            </button>
+          </div>
         </div>
 
         {/* Tab Switcher */}
@@ -126,9 +134,11 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
               fontWeight: '600'
             }}
           >
+            <option value="python">Python 3 (PyPy / CPython)</option>
             <option value="javascript">JavaScript (Node.js)</option>
             <option value="java">Java 17</option>
             <option value="cpp">C++ 20</option>
+            <option value="c">C (GCC 12)</option>
           </select>
         </div>
 
@@ -192,6 +202,16 @@ export default function DsaEditor({ question, onSolutionSubmitted }) {
                 🔥 CONGRATULATIONS! Daily streak increased to {result.currentStreak} Days!
               </div>
             )}
+            
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
+              <button 
+                onClick={() => { setResult(null); onNext && onNext(); }} 
+                className="btn-primary" 
+                style={{ padding: '8px 16px', fontSize: '0.9rem' }}
+              >
+                Next Question <i className="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
           </div>
         )}
 
