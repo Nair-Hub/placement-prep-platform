@@ -83,6 +83,33 @@ export default function App() {
     }
   };
 
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    if ((tab === 'dsa' || tab === 'aptitude') && questions.length > 0) {
+      const isDsaTab = tab === 'dsa';
+      const available = questions.filter(q => isDsaTab ? q.category === 'DSA' : (q.category === 'APTITUDE' || q.category === 'REASONING'));
+      
+      // Select a random question if none is active or the current one is wrong category
+      if (!activeQuestion || (isDsaTab && activeQuestion.category !== 'DSA') || (!isDsaTab && activeQuestion.category === 'DSA')) {
+        if (available.length > 0) {
+          const randomQ = available[Math.floor(Math.random() * available.length)];
+          setActiveQuestion(randomQ);
+        } else {
+          setActiveQuestion(null);
+        }
+      }
+    }
+  };
+
+  const handleNextQuestion = () => {
+    const isDsaTab = activeTab === 'dsa';
+    const available = questions.filter(q => isDsaTab ? q.category === 'DSA' : (q.category === 'APTITUDE' || q.category === 'REASONING'));
+    if (available.length > 0) {
+      const randomQ = available[Math.floor(Math.random() * available.length)];
+      setActiveQuestion(randomQ);
+    }
+  };
+
   const handleSolutionSubmitted = async () => {
     await loadDashboard();
   };
@@ -93,7 +120,7 @@ export default function App() {
       {/* Top Navbar */}
       <Navbar 
         activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
+        setActiveTab={handleTabChange} 
         user={user} 
         todayGoal={todayGoal}
         onOpenGoalModal={() => setIsGoalModalOpen(true)} 
@@ -247,19 +274,21 @@ export default function App() {
             </div>
           )}
 
-          {/* TAB 2: DSA CODE SOLVING ENVIRONMENT */}
+          {/* TAB 2: DSA SANDBOX */}
           {activeTab === 'dsa' && (
             <DsaEditor 
-              question={activeQuestion?.category === 'DSA' ? activeQuestion : questions.find(q => q.category === 'DSA')} 
+              question={activeQuestion} 
               onSolutionSubmitted={handleSolutionSubmitted} 
+              onNext={handleNextQuestion}
             />
           )}
 
-          {/* TAB 3: APTITUDE & REASONING QUIZ ENVIRONMENT */}
+          {/* TAB 3: APTITUDE & REASONING */}
           {activeTab === 'aptitude' && (
             <AptitudeQuiz 
-              question={activeQuestion?.category !== 'DSA' ? activeQuestion : questions.find(q => q.category !== 'DSA')} 
+              question={activeQuestion} 
               onSolutionSubmitted={handleSolutionSubmitted} 
+              onNext={handleNextQuestion}
             />
           )}
 
