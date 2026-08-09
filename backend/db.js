@@ -8,9 +8,9 @@ const initialDbState = {
     users: [
         {
             id: 1,
-            username: 'alex_dev',
-            full_name: 'Alex Rivers',
-            email: 'alex@example.com',
+            username: 'Nair',
+            full_name: 'Prathamesh unni krishnan Nair',
+            email: 'nairkamolika009@gmail.com',
             target_role: 'Senior Software Engineer',
             target_companies: 'Google, Amazon, Microsoft, TCS, Infosys',
             current_streak: 5,
@@ -99,9 +99,11 @@ const initialDbState = {
             sub_topic: 'Arrays & Hashing',
             difficulty: 'Easy',
             description: 'Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\n**Example 1:**\n```\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\nExplanation: Because nums[0] + nums[1] == 9, we return [0, 1].\n```',
+            starter_code_py: 'def twoSum(nums, target):\n    # Write Python solution here\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            return [seen[diff], i]\n        seen[num] = i\n    return []',
             starter_code_js: 'function twoSum(nums, target) {\n    // Write your solution here\n    const map = new Map();\n    for (let i = 0; i < nums.length; i++) {\n        let diff = target - nums[i];\n        if (map.has(diff)) return [map.get(diff), i];\n        map.set(nums[i], i);\n    }\n    return [];\n}',
             starter_code_java: 'class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Your Java code\n        return new int[]{};\n    }\n}',
             starter_code_cpp: 'vector<int> twoSum(vector<int>& nums, int target) {\n    // Your C++ code\n    return {};\n}',
+            starter_code_c: 'int* twoSum(int* nums, int numsSize, int target, int* returnSize) {\n    // Your C code\n    *returnSize = 2;\n    int* res = (int*)malloc(2 * sizeof(int));\n    return res;\n}',
             test_cases: JSON.stringify([
                 { input: '[2,7,11,15], 9', output: '[0,1]', hidden: false },
                 { input: '[3,2,4], 6', output: '[1,2]', hidden: false },
@@ -120,9 +122,11 @@ const initialDbState = {
             sub_topic: 'Two Pointers',
             difficulty: 'Easy',
             description: 'A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward.\n\n**Example:**\n```\nInput: s = "A man, a plan, a canal: Panama"\nOutput: true\n```',
+            starter_code_py: 'def isPalindrome(s: str) -> bool:\n    cleaned = "".join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]',
             starter_code_js: 'function isPalindrome(s) {\n    const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, "");\n    return cleaned === cleaned.split("").reverse().join("");\n}',
             starter_code_java: 'class Solution {\n    public boolean isPalindrome(String s) {\n        return true;\n    }\n}',
             starter_code_cpp: 'bool isPalindrome(string s) {\n    return true;\n}',
+            starter_code_c: 'bool isPalindrome(char* s) {\n    return true;\n}',
             test_cases: JSON.stringify([
                 { input: '"A man, a plan, a canal: Panama"', output: 'true', hidden: false },
                 { input: '"race a car"', output: 'false', hidden: false }
@@ -140,9 +144,11 @@ const initialDbState = {
             sub_topic: 'Sliding Window',
             difficulty: 'Medium',
             description: 'Given a string `s`, find the length of the longest substring without repeating characters.\n\n**Example 1:**\n```\nInput: s = "abcabcbb"\nOutput: 3\nExplanation: The answer is "abc", with the length of 3.\n```',
+            starter_code_py: 'def lengthOfLongestSubstring(s: str) -> int:\n    seen = {}\n    left = 0\n    max_len = 0\n    for right, char in enumerate(s):\n        if char in seen and seen[char] >= left:\n            left = seen[char] + 1\n        seen[char] = right\n        max_len = max(max_len, right - left + 1)\n    return max_len',
             starter_code_js: 'function lengthOfLongestSubstring(s) {\n    let set = new Set();\n    let left = 0, maxLen = 0;\n    for (let right = 0; right < s.length; right++) {\n        while (set.has(s[right])) {\n            set.delete(s[left]);\n            left++;\n        }\n        set.add(s[right]);\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}',
             starter_code_java: 'class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        return 0;\n    }\n}',
             starter_code_cpp: 'int lengthOfLongestSubstring(string s) {\n    return 0;\n}',
+            starter_code_c: 'int lengthOfLongestSubstring(char* s) {\n    return 0;\n}',
             test_cases: JSON.stringify([
                 { input: '"abcabcbb"', output: '3', hidden: false },
                 { input: '"bbbbb"', output: '1', hidden: false },
